@@ -8,33 +8,26 @@ export default function SearchBox({ updateInfo }) {
     let [error, setError] = useState(false);
 
     const API_URL = "https://api.openweathermap.org/data/2.5/weather";
-    const API_KEY = "fbe5eeb028febb230a4c52ee95797462";
+    const API_KEY = import.meta.env.VITE_API_KEY;
 
     let getWeatherInfo = async (city) => {
-        try{
-        let response = await fetch(`${API_URL}?q=${city}&appid=${API_KEY}&units=metric`);
-        let data = await response.json();
-        console.log(data);
+        try {
+            let response = await fetch(`${API_URL}?q=${city}&appid=${API_KEY}&units=metric`);
+            let data = await response.json();
 
-        let result = {
-            city: data.name,
-            temp: data.main.temp,
-            temp_min: data.main.temp_min,
-            temp_max: data.main.temp_max,
-            feelslike: data.main.feels_like,
-            humidity: data.main.humidity,
-            weather: data.weather[0].description,
-        };
-        console.log(result);
-        return result;
-
-        }
-         catch(err){
-            console.log(err);
+            let result = {
+                city: data.name,
+                temp: data.main.temp,
+                temp_min: data.main.temp_min,
+                temp_max: data.main.temp_max,
+                feelslike: data.main.feels_like,
+                humidity: data.main.humidity,
+                weather: data.weather[0].description,
+            };
+            return result;
+        } catch (err) {
             throw err;
         }
-        
-    
     };
     
 
@@ -42,18 +35,15 @@ export default function SearchBox({ updateInfo }) {
         setCity(event.target.value);
     };
 
-    let handleSubmit = async(event) => {
-        try{
+    let handleSubmit = async (event) => {
+        try {
             event.preventDefault();
-            console.log("Form submitted, city:", city);
             setCity("");
             let newinfo = await getWeatherInfo(city);
             updateInfo(newinfo);
-        }catch(err){
+        } catch (err) {
             setError(true);
-            console.log("Error fetching weather data:", err);
         }
-       
     };
 
 
